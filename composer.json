@@ -1,21 +1,29 @@
 {
-    "name": "divineomega/translator",
-    "description": "A simple PHP internationalisation library",
-    "type": "library",
-    "license": "LGPL-3.0-only",
-    "authors": [
-        {
-            "name": "Jordan Hall",
-            "email": "jordan@hall05.co.uk"
-        }
-    ],
-    "require": {
-        "php": ">=7.1",
-        "ext-json": "*"
-    },
-    "autoload": {
-        "psr-4": {
-            "DivineOmega\\Translator\\": "src/"
-        }
+  "name": "jord-jd/translator",
+  "description": "A simple PHP internationalisation library",
+  "type": "library",
+  "license": "LGPL-3.0-only",
+  "authors": [
+    {
+      "name": "Jordan Hall",
+      "email": "jordan@hall05.co.uk"
     }
+  ],
+  "require": {
+    "php": ">=7.1",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "DivineOmega\\Translator\\": "src/"
+    }
+  },
+  "replace": {
+    "divineomega/translator": "self.version"
+  },
+  "extra": {
+    "branch-alias": {
+      "dev-master": "2.0-dev"
+    }
+  }
 }
