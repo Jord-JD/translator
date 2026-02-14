@@ -1,9 +1,9 @@
 <?php
 
-namespace DivineOmega\Translator;
+namespace JordJD\Translator;
 
-use DivineOmega\Translator\Exceptions\TranslationDataFileNotFoundException;
-use DivineOmega\Translator\Exceptions\UnableToLoadTranslationDataException;
+use JordJD\Translator\Exceptions\TranslationDataFileNotFoundException;
+use JordJD\Translator\Exceptions\UnableToLoadTranslationDataException;
 
 class Translator
 {

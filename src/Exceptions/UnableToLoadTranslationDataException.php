@@ -1,6 +1,6 @@
 <?php
 
-namespace DivineOmega\Translator\Exceptions;
+namespace JordJD\Translator\Exceptions;
 
 class UnableToLoadTranslationDataException extends \Exception
 {
