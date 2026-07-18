@@ -53,20 +53,64 @@ class Translator
             throw new UnableToLoadTranslationDataException($file);
         }
 
+        $this->loadTranslationArray($data);
+    }
+
+    /**
+     * Merge translation data supplied by the application.
+     *
+     * @param array $data
+     */
+    public function loadTranslationArray(array $data)
+    {
         $this->data = array_merge($this->data, $data);
     }
 
     /**
-     * @param $string
+     * Determine whether a translation key has been loaded.
+     *
+     * @param string $string
+     *
+     * @return bool
+     */
+    public function has($string)
+    {
+        return array_key_exists($string, $this->data);
+    }
+
+    /**
+     * Return all loaded translation data.
+     *
+     * @return array
+     */
+    public function all()
+    {
+        return $this->data;
+    }
+
+    /**
+     * @param string $string
+     * @param array  $replace
+     *
      * @return mixed
      */
-    public function translate($string)
+    public function translate($string, array $replace = [])
     {
-        if (array_key_exists($string, $this->data)) {
-            $translated = $this->data[$string];
-            return $translated ? $translated : $string;
+        if (!$this->has($string) || $this->data[$string] === null) {
+            return $string;
         }
 
-        return $string;
+        $translated = $this->data[$string];
+
+        if (!$replace || !is_string($translated)) {
+            return $translated;
+        }
+
+        $placeholders = [];
+        foreach ($replace as $key => $value) {
+            $placeholders[':'.ltrim($key, ':')] = $value;
+        }
+
+        return strtr($translated, $placeholders);
     }
 }
